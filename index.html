@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.png">
+<title>Dear Stranger: words we never said | Vitalis Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#home" aria-label="Vitalis Foundation, home"><img src="assets/logo.png" alt="Vitalis Foundation"></a>
+  <nav>
+    <a href="#home">Home</a><a href="#write">Write a letter</a><a href="#about">About us</a><a href="#contact">Contact us</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" aria-label="Home">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="cloud" style="top:14%;animation-duration:70s;animation-delay:-20s" aria-hidden="true"></div>
+  <div class="cloud" style="top:38%;scale:.7;animation-duration:95s;animation-delay:-60s" aria-hidden="true"></div>
+  <div class="cloud" style="top:66%;scale:1.2;animation-duration:120s;animation-delay:-5s" aria-hidden="true"></div>
+  <span class="tw" style="top:20%;left:12%" aria-hidden="true"></span><span class="tw" style="top:52%;left:88%;animation-delay:1s" aria-hidden="true"></span><span class="tw" style="top:74%;left:20%;animation-delay:2s" aria-hidden="true"></span>
+  <div class="hero-in">
+    <span class="tag">Presented by Vitalis Foundation</span>
+    <h1>Dear Stranger,</h1>
+    <span class="hand">words we never said</span>
+    <p class="lead">Write the thing you never got to say. Send it off into the sky. Nobody has to know it was you.</p>
+    <a class="btn" href="#write">Write a letter</a>
+    <span class="hint">Or tap the sky to send a paper plane</span>
+  </div>
+</section>
+
+<section id="write" aria-label="Write a letter">
+  <div class="desk">
+    <h2>Write a letter</h2>
+    <p class="sub">Say it however it comes out. Our team reads every letter. We don't reply.</p>
+
+    <div class="paper" id="paper">
+      <form name="letters" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form">
+        <input type="hidden" name="form-name" value="letters">
+        <input type="hidden" name="paper-colour" id="colour" value="cream">
+        <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+        <label for="to">Dear <span class="opt">(a person, a place, a past you)</span></label>
+        <input type="text" id="to" name="dear" maxlength="100" placeholder="Stranger">
+
+        <label for="body">Your letter</label>
+        <textarea id="body" name="letter" required maxlength="5000" placeholder="Start anywhere..."></textarea>
+        <div class="row"><span class="count" id="count">0 / 5000</span></div>
+
+        <div class="tools">
+          <button type="button" class="ghost" id="dice">Stuck? Give me a first line</button>
+          <div class="sw" role="group" aria-label="Paper colour">Paper:
+            <button type="button" style="background:#fffdf6" aria-label="Cream" aria-pressed="true" data-c="cream"></button>
+            <button type="button" style="background:#ffd9e2" aria-label="Pink" aria-pressed="false" data-c="pink"></button>
+            <button type="button" style="background:#d4f3e3" aria-label="Mint" aria-pressed="false" data-c="mint"></button>
+            <button type="button" style="background:#fff0b8" aria-label="Sunshine" aria-pressed="false" data-c="sun"></button>
+          </div>
+        </div>
+
+        <label for="sign">Sign off as <span class="opt">(optional, a name or nickname is fine)</span></label>
+        <input type="text" id="sign" name="name" maxlength="100" placeholder="Anonymous">
+
+        <label for="mail">Your email <span class="opt">(optional, only if you'd like us to be able to reach you)</span></label>
+        <input type="email" id="mail" name="email" maxlength="150">
+
+        <div class="consent"><input type="checkbox" id="ok" required><label for="ok" style="font:400 .95rem Nunito;margin:0">I understand the Vitalis Foundation team will read this letter, and it may be used to motivate others without my name.</label></div>
+
+        <p id="err" role="alert"></p>
+        <div class="row">
+          <button class="btn" type="submit" id="send">Fold and send</button>
+        </div>
+      </form>
+      <div id="thanks" aria-live="polite">
+        <h3>Your letter is on its way.</h3>
+        <p>Thank you for trusting us with it. Go easy on yourself today.</p>
+        <button class="btn" type="button" id="again" style="margin-top:14px">Write another</button>
+      </div>
+    </div>
+
+    <p class="note">Your letter might be used to motivate others, but your name will never be revealed.</p>
+  </div>
+</section>
+
+<section id="about" aria-label="About us">
+  <div class="about">
+    <h2>About us</h2>
+    <p class="meta">Vitalis Foundation | Founded April 2025 | 18 months of active on-ground work</p>
+    <p>The Vitalis Foundation is Delhi NCR’s first youth-led public health initiative, working to bridge healthcare gaps in underserved communities. We believe healthcare is a right, not a privilege.</p>
+    <p><b>Our work runs through seven program wings:</b></p>
+    <ul>
+      <li>Mental Health</li><li>Sexual &amp; Reproductive Health and Rights (SRHR)</li><li>Menstrual &amp; Women’s Health</li><li>Adolescent Health</li><li>Preventive Health &amp; NCDs</li><li>Nutrition</li><li>WASH</li>
+    </ul>
+    <p>Through health camps, free screenings, education drives, and partnerships with doctors and institutions, we make care accessible, preventive, and inclusive.</p>
+
+    <h3>Mental Health Wing: addressing the mental health accessibility gap</h3>
+    <p>The Mental Health Wing of the Vitalis Foundation makes mental health support accessible to the people who need it most.</p>
+    <p>Mental health support remains out of reach for two very different groups: underserved communities with little exposure to emotional literacy, and college students who face high stress but are held back by stigma and cost. No single, consistent pathway currently connects either group to the care they need.</p>
+    <h3>What we do under Mental Health</h3>
+    <div class="card"><b>Pro-bono therapy for college students</b>Free sessions with trained professionals for students who can’t otherwise afford care.</div>
+    <div class="card"><b>Online speaker-led sessions on mental health</b>Open, accessible sessions delivered by experts on mental health topics, building awareness and reducing stigma.</div>
+    <div class="card"><b>Offline emotional literacy workshops</b>In-person workshops with NGOs and in underprivileged areas, helping people recognize, name, and manage their emotions.</div>
+  </div>
+</section>
+
+<section id="contact" aria-label="Contact us">
+  <h2 style="font-size:clamp(2rem,6vw,3rem)">Contact us</h2>
+  <p class="sub">Questions about the initiative, or want to work with us?</p>
+  <a class="btn" href="mailto:foundationvitalis@gmail.com">foundationvitalis@gmail.com</a>
+  <a class="btn" href="https://www.instagram.com/vitalisfoundation" target="_blank" rel="noopener noreferrer">@vitalisfoundation</a>
+</section>
+</main>
+
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

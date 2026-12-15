@@ -1,0 +1,9 @@
+# Local secrets
+js/config.js
+.env
+.env.*
+
+# Tooling / OS
+node_modules/
+.netlify/
+.DS_Store
