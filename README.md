@@ -1,87 +1,59 @@
 # Dear Stranger: words we never said
 
-[![Live site](https://img.shields.io/badge/live-letter--vitalisfoundation.netlify.app-5b8def)](http://letter-vitalisfoundation.netlify.app)
-![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![Netlify](https://img.shields.io/badge/Netlify-00C7B7?logo=netlify&logoColor=white)
+A small website where people can write an anonymous letter to someone they never got to say something to. I made it for the Mental Health Wing of Vitalis Foundation, a youth-led public health initiative in Delhi NCR.
 
-An anonymous letter-writing website made for the **Mental Health Wing of [Vitalis Foundation](https://www.instagram.com/vitalisfoundation)**, a youth-led public health initiative in Delhi NCR.
-
-Visitors write the thing they never got to say to someone (a person, a place, a past self) and send it off. Signing a name and leaving an email are both optional, and the Foundation's team reads every letter.
-
-**Live site:** http://letter-vitalisfoundation.netlify.app
+Live site: http://letter-vitalisfoundation.netlify.app
 
 | Home | Write a letter |
 |---|---|
-| ![Dear Stranger home page](assets/screenshot-home.png) | ![The letter-writing form](assets/screenshot-write.png) |
+| ![Home page](assets/screenshot-home.png) | ![Letter form](assets/screenshot-write.png) |
 
-## My role
+## What I did
 
-The Mental Health Wing needed a website to collect letters. I built the site, deployed it on Netlify, and set up Web3Forms so that each submitted letter is emailed to the Vitalis Foundation team.
+The Mental Health Wing needed a website to collect letters. I built the site, deployed it on Netlify, and set up Web3Forms so each letter gets emailed to the Vitalis Foundation team.
 
 <!-- IMPACT PLACEHOLDER: add the real number of letters received, with a date, once confirmed with Vitalis Foundation. Do not estimate. -->
 
-## Features
+## How it works
 
-- **Letter form**: a "Dear …" recipient, the letter itself (up to 5,000 characters, with a live counter), an optional sign-off name and an optional email.
-- **"Stuck? Give me a first line"**: fills an empty letter box with a random prompt, such as "I've been meaning to tell you...".
-- **Paper colours**: cream, pink, mint and sunshine. The chosen colour is sent with the letter.
-- **Paper planes**: tapping the sky in the home section launches an animated paper plane.
-- **Send animation**: the letter folds away and a thank-you note appears, with a "Write another" button.
-- **Accessibility**: semantic sections, labelled controls, `aria-pressed` on the colour swatches, visible focus outlines, and no animations for users who set `prefers-reduced-motion`.
-- **Responsive layout**, with a mobile breakpoint at 600px.
+You write to whoever you want ("Dear ..."), type the letter, and optionally sign it or leave an email. The letter can be up to 5,000 characters, and a counter under the box shows how many you've used. If you don't know how to start, the "Stuck? Give me a first line" button puts a prompt in the box, like "I've been meaning to tell you...". You can pick one of four paper colours, and the colour is sent along with the letter.
 
-## Privacy by design
+Before sending, you have to tick a box saying you understand the team will read the letter and might use it, without your name, to encourage others. There's no sign-up.
 
-- **No account and no sign-in.** The only required fields are the letter and the consent checkbox.
-- **The consent checkbox** states that the team will read the letter and may use it, without the writer's name, to motivate others.
-- **A hidden honeypot field** filters out spam bots.
-- **No letters are stored in this repo.** They go straight to the Foundation's email (Web3Forms) and to Netlify Forms.
-- **The Web3Forms access key is not committed.** It lives in a git-ignored `js/config.js`.
+When you hit send, `js/main.js` posts the letter to two places:
 
-## Stack
+1. Web3Forms, which emails it to the team. This step is skipped if no access key is set.
+2. Netlify Forms, which keeps a copy under the form name `letters`.
 
-- Plain **HTML, CSS and JavaScript**: no framework, no build step, no dependencies.
-- **Google Fonts**: Fraunces, Caveat and Nunito.
-- **Netlify** for hosting, plus **Netlify Forms** (`data-netlify="true"` with a honeypot).
-- **[Web3Forms](https://web3forms.com)** to email each letter to the team.
+If either one works, the paper flies off the screen and a thank-you note appears. If both fail, you see an error and your letter stays in the box.
+
+A hidden honeypot field is there to filter out spam bots. On the home section you can click the sky to launch paper planes. Animations are turned off for anyone who has reduced motion enabled on their device.
+
+## Built with
+
+Plain HTML, CSS and JavaScript, with no framework or build step. Fonts are from Google Fonts. The site is hosted on Netlify, and emails go through [Web3Forms](https://web3forms.com).
 
 ```
 index.html             page markup
 css/style.css          styles
-js/main.js             paper planes, colour picker, first-line prompts, counter, form submit
-js/config.example.js   template for js/config.js (Web3Forms key)
+js/main.js             form logic, prompts, colours, paper planes
+js/config.example.js   template for the Web3Forms key
 assets/                logo and screenshots
 ```
 
-## How the form works
-
-On submit, `js/main.js` stops the page from reloading and sends the letter two ways at once:
-
-1. **Web3Forms**: a JSON `POST` to `https://api.web3forms.com/submit` with a subject line and the message formatted as `Dear <recipient>, <letter> Signed: <name> Paper colour: <colour>`. The email goes along only if the writer gave one. This send is skipped while the key still starts with `PASTE`.
-2. **Netlify Forms**: a URL-encoded `POST` to `/`, which Netlify records under the form name `letters`.
-
-If either request succeeds, the letter is treated as sent. If both fail, an error appears and the letter stays in the box, so nothing is lost.
-
-## Run it locally
+## Running it locally
 
 ```bash
 git clone https://github.com/ankush12-b/dear-stranger.git
 cd dear-stranger
-cp js/config.example.js js/config.js   # optional: add your own Web3Forms key
+cp js/config.example.js js/config.js   # only if you want email to work
 python3 -m http.server 8000
-# open http://localhost:8000
 ```
 
-- Without `js/config.js`, the browser logs a 404 for that file. The page still works, and only the Netlify Forms submission is attempted.
-- Netlify Forms only works on Netlify, so a local submit without a Web3Forms key shows the "That didn't send" error. That is expected.
-- **A real key sends real email.** Test with your own Web3Forms key, never the Foundation's.
+Then open http://localhost:8000.
+
+The Web3Forms key goes in `js/config.js`, which is in `.gitignore`, so it never gets committed. Without that file the page still loads, but sending will show an error locally because Netlify Forms only works on Netlify. If you add a key, use your own, since a real key sends real emails.
 
 ## Deploying
 
-This is a static site, so publish the folder as is (for example, by dragging it into Netlify). To send letters by email, add `js/config.js` with a Web3Forms key to the deployed files. It isn't in this repo, so a deploy straight from Git sends letters to Netlify Forms only.
-
-## Contact
-
-Vitalis Foundation: foundationvitalis@gmail.com · Instagram [@vitalisfoundation](https://www.instagram.com/vitalisfoundation)
+It's a static site, so you can drag the folder into Netlify. Add `js/config.js` with a key to the uploaded files if you want letters emailed. If you deploy straight from this repo, the file won't be there and letters will only go to Netlify Forms.
